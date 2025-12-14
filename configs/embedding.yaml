@@ -1,0 +1,10 @@
+embeddings:
+  provider: "sentence_transformers"
+  model: "${EMBEDDING_MODEL:sentence-transformers/all-MiniLM-L6-v2}"
+
+  # If you have a GPU, you can set device to "cuda"
+  device: "cpu"
+
+  # Optional batch settings
+  batch_size: 64
+  normalize_embeddings: true

@@ -1,0 +1,13 @@
+You will be given dataset metadata (summary + column profiles).
+
+Write:
+1) A plain-English description of what the dataset likely represents.
+2) The most important columns (metrics, dimensions, dates, ids).
+3) 5 example business questions that can be answered.
+4) Any data quality risks you see (missing values, odd dtypes, suspicious ids).
+
+Rules:
+- Do NOT fabricate column names or values.
+- If uncertain, say "likely" and list assumptions.
+
+Return as compact markdown with headings.

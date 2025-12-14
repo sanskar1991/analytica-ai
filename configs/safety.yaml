@@ -1,0 +1,57 @@
+governance:
+  # High-level principle: LLM can propose actions, but execution must be constrained.
+  allowlist:
+    # Computations we will allow the analytics engine to run
+    operations:
+      - "describe"
+      - "value_counts"
+      - "groupby_aggregate"
+      - "time_series_aggregate"
+      - "correlation"
+      - "missingness"
+      - "top_k"
+      - "filter"
+      - "sort"
+      - "limit"
+
+    # Chart types we will allow
+    charts:
+      - "line"
+      - "bar"
+      - "scatter"
+      - "histogram"
+      - "box"
+
+  denylist:
+    # Things we explicitly do NOT allow the system to do
+    operations:
+      - "arbitrary_python"
+      - "os_access"
+      - "network_calls"
+      - "file_read_outside_data_dir"
+      - "shell_exec"
+      - "sql_write"
+      - "drop_table"
+      - "delete_rows"
+
+  pii:
+    enabled: "${ALLOW_PII_REDACTION:false}"
+    # Basic fields that often contain PII-like values (heuristic)
+    suspected_columns:
+      - "name"
+      - "email"
+      - "phone"
+      - "mobile"
+      - "address"
+      - "ssn"
+      - "aadhaar"
+      - "pan"
+      - "passport"
+    # If enabled later, we can mask values in samples before sending to LLM
+    mask_style: "partial"   # partial | hash
+
+  output:
+    # Require the assistant to show assumptions & what it computed
+    require_assumptions: true
+    require_method: true
+    require_limits_note: true

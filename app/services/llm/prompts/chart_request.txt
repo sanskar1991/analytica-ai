@@ -1,0 +1,21 @@
+You will be given:
+- A user question
+- Available columns with semantic types
+- Optional computed results
+
+Your job is to propose ONE chart that best answers the question.
+
+Rules:
+- Use only existing columns.
+- Choose chart_type from: line, bar, scatter, histogram, box
+- Prefer line for time trends, bar for group comparisons, scatter for relationships.
+- Keep it simple: one x, one y, optional group_by.
+
+Return a JSON object:
+{
+  "chart_type": "...",
+  "x": "...",
+  "y": "...",
+  "group_by": null or "...",
+  "title": "..."
+}

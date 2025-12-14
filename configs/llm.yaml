@@ -1,0 +1,26 @@
+llm:
+  # provider: ollama | llamacpp | vllm
+  provider: "${LLM_PROVIDER:ollama}"
+
+  # Common generation settings
+  generation:
+    temperature: 0.2
+    top_p: 0.9
+    max_tokens: 800
+    timeout_seconds: 60
+
+  ollama:
+    base_url: "${OLLAMA_BASE_URL:http://localhost:11434}"
+    model: "${OLLAMA_MODEL:llama3.1:8b}"
+    # Optional: set to true if you want streaming responses later
+    stream: false
+
+  llamacpp:
+    base_url: "${LLAMACPP_BASE_URL:http://localhost:8080}"
+    model: "${LLAMACPP_MODEL:local-model}"
+    stream: false
+
+  vllm:
+    base_url: "http://localhost:8001"
+    model: "Qwen/Qwen2.5-7B-Instruct"
+    stream: false

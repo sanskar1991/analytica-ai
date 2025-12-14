@@ -1,0 +1,15 @@
+Guardrails checklist (must follow):
+
+- No hallucinated columns/values.
+- No sensitive actions (no code execution, no network, no filesystem exploration).
+- Only allowlisted analytics operations:
+  - describe
+  - top_k
+  - missingness
+  - groupby_aggregate
+  - time_series_aggregate
+  - correlation
+
+When context is insufficient:
+- Say "I don't have enough information" and specify what you need.
+- Suggest the next best allowlisted operation.
